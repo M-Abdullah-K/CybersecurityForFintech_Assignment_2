@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center text-white mb-5">
+        <h1 class="display-4 fw-bold mb-3">
+            <i class="bi bi-shield-check"></i> Secure FinTech Platform
+        </h1>
+        <p class="lead">Your trusted partner for savings and lending solutions</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-piggy-bank-fill text-primary" style="font-size: 3rem;"></i>
+                <h4 class="card-title mt-3">Savings Plans</h4>
+                <p class="card-text">Choose from short, medium, or long-term savings plans with competitive interest rates.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-cash-stack text-success" style="font-size: 3rem;"></i>
+                <h4 class="card-title mt-3">Lending Solutions</h4>
+                <p class="card-text">Flexible loan options with transparent terms and competitive rates.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-shield-lock text-warning" style="font-size: 3rem;"></i>
+                <h4 class="card-title mt-3">Secure & Protected</h4>
+                <p class="card-text">Bank-level security with encrypted data and secure transactions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Plan Types</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-calendar-week"></i> Short Term</h6>
+                        <ul>
+                            <li>Duration: 1-12 months</li>
+                            <li>Lower interest rates</li>
+                            <li>Quick returns</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-calendar-month"></i> Medium Term</h6>
+                        <ul>
+                            <li>Duration: 1-10 years</li>
+                            <li>Moderate interest rates</li>
+                            <li>Balanced growth</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-calendar-range"></i> Long Term</h6>
+                        <ul>
+                            <li>Duration: 10-30 years</li>
+                            <li>Higher interest rates</li>
+                            <li>Maximum returns</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

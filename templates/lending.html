@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Lending Plans - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-white"><i class="bi bi-cash-coin"></i> Lending Plans</h2>
+    </div>
+</div>
+
+<div class="row">
+    {% for plan in plans %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">{{ plan.plan_name }}</h5>
+                <small class="text-white-50">{{ plan.plan_type|title }} Term</small>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-clock"></i> Duration: 
+                        {% if plan.plan_type == 'short' %}
+                            {{ plan.min_duration }}-{{ plan.max_duration }} months
+                        {% else %}
+                            {{ plan.min_duration }}-{{ plan.max_duration }} years
+                        {% endif %}
+                    </li>
+                    <li><i class="bi bi-percent"></i> Interest Rate: {{ "%.2f"|format(plan.interest_rate) }}% p.a.</li>
+                    <li><i class="bi bi-cash"></i> Loan Amount: ${{ "%.2f"|format(plan.min_amount) }} - 
+                        {% if plan.max_amount %}${{ "%.2f"|format(plan.max_amount) }}{% else %}Unlimited{% endif %}
+                    </li>
+                </ul>
+            </div>
+            <div class="card-footer bg-transparent">
+                <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#planModal{{ plan.id }}">
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for plan selection -->
+    <div class="modal fade" id="planModal{{ plan.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ plan.plan_name }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('lending') }}">
+                    <div class="modal-body">
+                        <input type="hidden" name="plan_id" value="{{ plan.id }}">
+                        <div class="mb-3">
+                            <label for="amount{{ plan.id }}" class="form-label">Loan Amount ($)</label>
+                            <input type="number" class="form-control" id="amount{{ plan.id }}" name="amount" 
+                                   step="0.01" min="{{ plan.min_amount }}" 
+                                   {% if plan.max_amount %}max="{{ plan.max_amount }}"{% endif %} required>
+                            <small class="form-text text-muted">
+                                Range: ${{ "%.2f"|format(plan.min_amount) }} - 
+                                {% if plan.max_amount %}${{ "%.2f"|format(plan.max_amount) }}{% else %}Unlimited{% endif %}
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="duration{{ plan.id }}" class="form-label">Duration</label>
+                            <input type="number" class="form-control" id="duration{{ plan.id }}" name="duration" 
+                                   min="{{ plan.min_duration }}" max="{{ plan.max_duration }}" required>
+                            <small class="form-text text-muted">
+                                {% if plan.plan_type == 'short' %}
+                                    Enter duration in months ({{ plan.min_duration }}-{{ plan.max_duration }})
+                                {% else %}
+                                    Enter duration in years ({{ plan.min_duration }}-{{ plan.max_duration }})
+                                {% endif %}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Apply for Loan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

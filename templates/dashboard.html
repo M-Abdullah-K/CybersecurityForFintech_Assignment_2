@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-white">Welcome, {{ user.full_name or user.username }}!</h2>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-piggy-bank text-primary" style="font-size: 2rem;"></i>
+                <h5 class="mt-2">Savings Plans</h5>
+                <a href="{{ url_for('savings') }}" class="btn btn-primary btn-sm">View Plans</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-cash-coin text-success" style="font-size: 2rem;"></i>
+                <h5 class="mt-2">Lending Plans</h5>
+                <a href="{{ url_for('lending') }}" class="btn btn-success btn-sm">View Plans</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-list-ul text-info" style="font-size: 2rem;"></i>
+                <h5 class="mt-2">Transactions</h5>
+                <a href="{{ url_for('transactions') }}" class="btn btn-info btn-sm">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="bi bi-shield-lock text-warning" style="font-size: 2rem;"></i>
+                <h5 class="mt-2">Security</h5>
+                <a href="{{ url_for('encrypt_decrypt') }}" class="btn btn-warning btn-sm">Encrypt/Decrypt</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Duration</th>
+                                <th>Interest Rate</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td><span class="badge bg-{{ 'primary' if transaction.transaction_type == 'savings' else 'success' }}">{{ transaction.transaction_type|title }}</span></td>
+                                <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                                <td>{{ transaction.duration }} {% if transaction.plan_id <= 3 %}months{% else %}years{% endif %}</td>
+                                <td>{{ "%.2f"|format(transaction.interest_rate) }}%</td>
+                                <td>{{ transaction.start_date.strftime('%Y-%m-%d') }}</td>
+                                <td><span class="badge bg-info">{{ transaction.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">No transactions yet. <a href="{{ url_for('savings') }}">Start saving</a> or <a href="{{ url_for('lending') }}">apply for a loan</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

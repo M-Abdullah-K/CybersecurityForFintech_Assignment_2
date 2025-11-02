@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}File Upload - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-white"><i class="bi bi-upload"></i> File Upload</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Upload File</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select File</label>
+                        <input type="file" class="form-control" id="file" name="file" required>
+                        <small class="form-text text-muted">
+                            Allowed file types: txt, pdf, png, jpg, jpeg, gif, doc, docx
+                            <br>Maximum file size: 16MB
+                        </small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload File</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Security Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>File Validation:</strong> Only approved file types are allowed to prevent malicious uploads.</p>
+                <p><strong>Size Limit:</strong> Maximum file size is 16MB to prevent resource exhaustion.</p>
+                <p><strong>Secure Storage:</strong> Uploaded files are stored securely with user-specific naming.</p>
+                <hr>
+                <p class="text-danger"><strong>Restricted:</strong> Executable files (.exe, .bat, .sh, etc.) are blocked for security.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

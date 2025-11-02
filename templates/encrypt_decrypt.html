@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Encrypt/Decrypt - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-white"><i class="bi bi-shield-lock"></i> Encryption/Decryption Tool</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Encrypt or Decrypt Data</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('encrypt_decrypt') }}">
+                    <div class="mb-3">
+                        <label for="data" class="form-label">Enter Data</label>
+                        <textarea class="form-control" id="data" name="data" rows="5" required>{{ request.form.get('data', '') }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="action" id="encrypt" value="encrypt" checked>
+                            <label class="btn btn-outline-primary" for="encrypt"><i class="bi bi-lock-fill"></i> Encrypt</label>
+
+                            <input type="radio" class="btn-check" name="action" id="decrypt" value="decrypt">
+                            <label class="btn btn-outline-success" for="decrypt"><i class="bi bi-unlock-fill"></i> Decrypt</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Process</button>
+                </form>
+                
+                {% if result %}
+                <hr>
+                <div class="alert alert-success">
+                    <h6>Result:</h6>
+                    <div class="bg-light p-3 rounded">
+                        <code style="word-break: break-all;">{{ result }}</code>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary mt-2" onclick="copyToClipboard('{{ result }}')">
+                        <i class="bi bi-clipboard"></i> Copy
+                    </button>
+                </div>
+                {% endif %}
+                
+                {% if error %}
+                <hr>
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Encryption:</strong> This tool uses Fernet symmetric encryption to protect your sensitive data.</p>
+                <p><strong>Security:</strong> All encrypted data is securely stored and can only be decrypted with the correct key.</p>
+                <p><strong>Usage:</strong> Enter your data, select encrypt or decrypt, and click Process.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        alert('Copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}
+

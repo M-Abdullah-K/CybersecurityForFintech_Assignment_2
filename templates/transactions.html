@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-white"><i class="bi bi-list-ul"></i> My Transactions</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Transaction History</h5>
+            </div>
+            <div class="card-body">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Duration</th>
+                                <th>Interest Rate</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td>#{{ transaction.id }}</td>
+                                <td><span class="badge bg-{{ 'primary' if transaction.transaction_type == 'savings' else 'success' }}">{{ transaction.transaction_type|title }}</span></td>
+                                <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                                <td>{{ transaction.duration }} {% if transaction.plan_id <= 3 %}months{% else %}years{% endif %}</td>
+                                <td>{{ "%.2f"|format(transaction.interest_rate) }}%</td>
+                                <td>{{ transaction.start_date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ transaction.end_date.strftime('%Y-%m-%d') }}</td>
+                                <td><span class="badge bg-{{ 'success' if transaction.status == 'active' else 'secondary' }}">{{ transaction.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">No transactions found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

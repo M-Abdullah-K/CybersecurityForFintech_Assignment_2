@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Secure FinTech{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h1 class="display-1">{{ code }}</h1>
+                <h4>{{ error }}</h4>
+                <p class="text-muted">Please try again or return to the home page.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Go Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
